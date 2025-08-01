@@ -29,18 +29,18 @@ stages:
             artifact: springbootapp
           - script: echo "✅ Deployed to Stage"
 
-  - stage: TriggerAutomation
-    dependsOn: DeployToStage
-    condition: succeeded()
-    jobs:
-      - job: TriggerTests
-        steps:
-          - task: InvokeRESTAPI@1
-            inputs:
-              connectionType: 'connectedServiceName'
-              serviceConnection: 'AzureDevOpsServiceConnection'
-              method: 'POST'
-              urlSuffix: '_apis/pipelines/123/runs?api-version=6.0-preview.1'
-              headers: '{"Content-Type":"application/json"}'
-              body: '{"resources": {"repositories": {"self": {"refName": "refs/heads/main"}}}}'
-              waitForCompletion: false
+#  - stage: TriggerAutomation
+#    dependsOn: DeployToStage
+#    condition: succeeded()
+#    jobs:
+#      - job: TriggerTests
+#        steps:
+#          - task: InvokeRESTAPI@1
+#            inputs:
+#              connectionType: 'connectedServiceName'
+#              serviceConnection: 'AzureDevOpsServiceConnection'
+#              method: 'POST'
+#              urlSuffix: '_apis/pipelines/123/runs?api-version=6.0-preview.1'
+#              headers: '{"Content-Type":"application/json"}'
+#              body: '{"resources": {"repositories": {"self": {"refName": "refs/heads/main"}}}}'
+#              waitForCompletion: false
